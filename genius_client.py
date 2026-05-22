@@ -39,7 +39,7 @@ def get_artist_songs(artist_id: int, artist_name: str, token: str, max_songs: in
             songs.append({
                 "title": song["title"],
                 "url": song["url"],
-                "album": song["album"]["name"] if song["album"] else "Unknown",
+                "album": song.get("album", {}).get("name", "Unknown") if song.get("album") else "Unknown",
             })
             added_this_page += 1
             if len(songs) >= max_songs:
